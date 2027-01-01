@@ -497,3 +497,65 @@ footer .logo{
         font-size:34px;
     }
 }
+
+/* Ana sayfa — sade, kurumsal portföy görünümü */
+#home.hero {
+  min-height: min(100svh, 900px);
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .88fr);
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(112px, 12vw, 152px) 8% 64px;
+  background: radial-gradient(ellipse at 12% 10%, rgba(70, 112, 147, .14), transparent 55%), radial-gradient(ellipse at 90% 35%, rgba(212, 168, 79, .08), transparent 48%), #08101d;
+}
+#home .tagline { font-size: 12px; letter-spacing: 2.4px; }
+#home h1 { font-size: clamp(42px, 5.2vw, 72px); letter-spacing: -.045em; line-height: 1.12; }
+#home h2 { color: #a8c8dd; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.25; margin: 0 0 16px; }
+#home .hero-content > p:first-of-type { font-size: 16px; color: #e0be79; margin-bottom: 14px; }
+#home .hero-content > p:not(:first-of-type) { font-size: 18px; color: #c4cfdb; line-height: 1.8; }
+#home .buttons { margin-top: 28px; }
+#home .btn { border-radius: 10px; }
+#home .secondary { color: #c2d8e7; border-color: rgba(168, 200, 221, .65); }
+#home .profile-photo { max-width: 410px; aspect-ratio: 1; object-fit: cover; border-radius: 24px; border: 1px solid rgba(224, 190, 121, .32); box-shadow: 0 28px 70px rgba(0, 0, 0, .35); }
+#home .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 32px; }
+#home .stats div { min-width: 0; padding: 15px 12px; border-radius: 12px; border-color: rgba(224, 190, 121, .14); background: rgba(255, 255, 255, .035); }
+#home .stats strong { font-size: clamp(17px, 1.65vw, 23px); line-height: 1.3; margin-bottom: 5px; }
+#home .stats span { font-size: 12px; line-height: 1.45; }
+#about, #career, #projects, #contact { scroll-margin-top: 80px; }
+#about.section, #career.section, #projects.section, #contact.section { padding-top: clamp(64px, 7vw, 108px); padding-bottom: clamp(64px, 7vw, 108px); }
+#about h2, #career h2, #projects h2, #contact h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.18; letter-spacing: -.025em; }
+#career .career-grid { align-items: start; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px; }
+#career .career-column { min-width: 0; padding: clamp(20px, 2.6vw, 32px); border-radius: 20px; border-color: rgba(168, 200, 221, .14); }
+#career .career-column > h4 { font-size: 24px; line-height: 1.3; }
+#career .career-column .card { margin-bottom: 14px; background: #101b2b; border: 1px solid rgba(168, 200, 221, .13); padding: 22px; border-radius: 14px; }
+#career .career-column .card:last-child { margin-bottom: 0; }
+#career .career-column:first-child .card:first-of-type { border-color: rgba(224, 190, 121, .52); background: linear-gradient(140deg, rgba(212,168,79,.09), #101b2b 65%); }
+#career .career-column .card span { color: #a8c8dd; font-size: 13px; font-weight: 600; }
+#career .career-column .card h4 { font-size: 20px; line-height: 1.4; }
+#career .career-column .card:hover { transform: none; border-color: rgba(224, 190, 121, .55); }
+#career .career-list li { border-left-color: rgba(168, 200, 221, .3); }
+#projects .card { border-radius: 16px; border-color: rgba(168,200,221,.16); }
+#contact .secondary { color: #c2d8e7; border-color: rgba(168, 200, 221, .65); }
+#home a:focus-visible, #projects a:focus-visible, #contact a:focus-visible, .navbar a:focus-visible { outline: 3px solid #e0be79; outline-offset: 4px; }
+@media(max-width:1000px) {
+  #home.hero { grid-template-columns: 1fr; min-height: auto; padding-top: 116px; text-align: center; }
+  #home .hero-content { order: 1; }
+  #home .hero-image { order: 2; }
+  #home .profile-photo { max-width: 360px; }
+  #home .hero-content > p { margin-left: auto; margin-right: auto; }
+  #home .stats { max-width: 620px; margin-left: auto; margin-right: auto; }
+  #career .career-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:700px) {
+  #home.hero { padding: 52px 6% 44px; gap: 28px; }
+  #home h1 { font-size: clamp(36px, 10vw, 48px); }
+  #home .hero-content > p:not(:first-of-type) { font-size: 16px; }
+  #home .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #home .stats strong { font-size: 20px; }
+  #home .profile-photo { max-width: 285px; }
+  #career .career-column .card { padding: 19px; }
+  #about, #career, #projects, #contact { scroll-margin-top: 12px; }
+  #projects .cards { grid-template-columns: minmax(0,1fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  #home .btn, #career .card, #projects .card, #contact .btn { transition: none; transform: none; }
+}
